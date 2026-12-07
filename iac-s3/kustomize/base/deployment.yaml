@@ -1,0 +1,25 @@
+# IaC S3 QA · the Kustomize base: the overlay qa (Argo CD application iac-s3-kustomize) names it qa-web.
+# Removed when the QA of S3 closes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.25-alpine
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi

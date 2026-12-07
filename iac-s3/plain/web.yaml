@@ -1,0 +1,32 @@
+# IaC S3 QA · plain YAML, deployed by the Argo CD application iac-s3-plain into iac-s3-qa.
+# Removed when the QA of S3 closes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plain-web
+  labels:
+    app: plain-web
+spec:
+  replicas: 1   # one is enough for the QA
+  selector:
+    matchLabels:
+      app: plain-web
+  template:
+    metadata:
+      labels:
+        app: plain-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: plain-settings
+data:
+  LOG_LEVEL: "info"
