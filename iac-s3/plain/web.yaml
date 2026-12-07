@@ -7,7 +7,7 @@ metadata:
   labels:
     app: plain-web
 spec:
-  replicas: 1   # one is enough for the QA
+  replicas: 2   # one is enough for the QA
   selector:
     matchLabels:
       app: plain-web
